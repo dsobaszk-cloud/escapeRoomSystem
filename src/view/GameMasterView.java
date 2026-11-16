@@ -79,8 +79,8 @@ public class GameMasterView implements SessionObserver {
         System.out.println("  Attempts: " + s.getTotalAttempts() + "   Hints used: " + s.getTotalHintsUsed());
         System.out.println();
         System.out.println("  1) Refresh");
-        System.out.println("  2) Team submits an answer(demo, not functional)");
-        System.out.println("  3) Team requests a hint (demo, not functional)");
+        System.out.println("  2) Team submits an answer(demo)");
+        System.out.println("  3) Team requests a hint (demo)");
         System.out.println("  4) End Session");
     }
 
