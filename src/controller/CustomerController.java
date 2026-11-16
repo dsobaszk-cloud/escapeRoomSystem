@@ -1,37 +1,26 @@
-package controller;
+package model;
 
-import model.CustomerModel;
+import controller.CustomerController;
+import model.AccountModel;
+import model.ReservationModel;
+import model.SessionModel;
 import view.CustomerView;
-import model.Reservation;
 
 public class CustomerController {
+    private AccountModel accountModel;
+    private ReservationModel reservationModel;
+    private SessionModel sessionModel;
+    private CustomerView customerView;
 
-	private CustomerView customerView;
-	private CustomerModel customerModel;
+    public CustomerController(CustomerView customerView) {
+        this.accountModel = AccountModel.getInstance();
+        this.reservationModel = ReservationModel.getInstance();
+        this.sessionModel = SessionModel.getInstance();
+        this.customerView = customerView;
+    }
 
-	private AdminController adminController;
-
-	private GameMasterController gameMasterController;
-
-
-	public void makeReservation() {
-
-	}
-
-	public void signWaiver() {
-
-	}
-
-	public void submitAnswer() {
-
-	}
-
-	public void requestHint() {
-
-	}
-
-	public Reservation getValidReservation(int id) {
-		return null;
-	}
-
+    public void makeReservation() {}
+    public void signWaiver() {}
+    public void submitAnswer() {}
+    public void requestHint() {}
 }

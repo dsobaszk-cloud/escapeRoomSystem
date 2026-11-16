@@ -1,33 +1,25 @@
 package controller;
 
-import model.AdminModel;
+import model.AccountModel;
+import model.ReservationModel;
+import model.SessionModel;
 import view.AdminView;
-import model.User;
 
 public class AdminController {
 
-	private AdminModel adminModel;
+	private AccountModel accountModel;
+	private ReservationModel reservationModel;
+	private SessionModel sessionModel;
+	private AdminView;
 
-	private AdminView adminView;
-
-	private GameMasterController gameMasterController;
-
-	private CustomerController customerController;
-
-	public User verifyLogin(String email, String password) {
-		return null;
+	public AdminController(AdminView adminView) {
+		this.accountModel = AccountModel.getInstance();
+		this.reservationModel = ReservationModel.getInstance();
+		this.sessionModel = SessionModel.getInstance();
+		this.adminView = adminView;
 	}
 
-	public void manageRooms() {
-
-	}
-
-	public void manageSchedule() {
-
-	}
-
-	public void manageAccounts() {
-
-	}
-
+	public void manageRooms() {}
+	public void manageScedule() {}
+	public manageAccounts() {}
 }

@@ -18,8 +18,6 @@ public class Room {
 
 	private Reservation[] reservation;
 
-	private ScoringRules scoringRules;
-
 	private Puzzle[] puzzle;
 
 }
