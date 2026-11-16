@@ -16,7 +16,7 @@ public class GameSession {
 
     public GameSession(Reservation reservation) {
         this.reservation = reservation;
-        this.status = "NOT_STARTED";
+        this.status = "Not Started";
         for (Puzzle p : reservation.getRoom().getPuzzles()) {
             progress.add(new PuzzleProgress(p));
         }
@@ -24,7 +24,7 @@ public class GameSession {
 
     public void start() {
         startTime = LocalDateTime.now();
-        status = "STARTED";
+        status = "Started";
     }
 
     public void end(String finalStatus, int score) {

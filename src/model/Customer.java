@@ -7,7 +7,7 @@ public class Customer extends User {
 	private int age;
 	private LocalDate waiverSignedDate;
 
-	public Customer(String email, String name, String password) {
+	public Customer(String email, String name, String password, int age) {
 		super(email, name, password);
 	}
 

@@ -33,7 +33,7 @@ public class SessionModel {
         GameSession session = new GameSession(r);
         session.start();
         r.setGameSession(session);
-        r.setStatus("IN_PROGRESS");
+        r.setStatus("In Progress");
         sessions.add(session);
         notifyObservers(session, "Session started for team " + r.getTeam().getName());
         return session;
@@ -87,66 +87,4 @@ public class SessionModel {
 }
 
 
-    public void run() {
-        while(loggedInUser == null) {
-            gameMasterView.showLogin();
-            login(gameMasterView.readText("Email"), gameMasterView.readText("Password"));
-        }
-
-        boolean running = true;
-        while(running) {
-            gameMasterView.showMenu();
-            int choice = gameMasterView.readNumber("Choice");
-            if (choice == 1) {
-                gameMasterView.showReservations(reservationModel.getTodaysReservations());
-                startSession(gameMasterView.readNumber("Enter reservation ID"));
-            } else if(choice == 2) {
-                gameMasterView.showLeaderboard(sessionModel.getLeaderboard().getRankings());
-            } else if (choice == 3) {
-                running = false;
-                gameMasterView.showMessage("Goodbye.");
-            }
-        }
-    }
-
-    public void startSession(int reservationId) {
-        Reservation r = reservationModel.findReservation(reservationId);
-        if (r == null) {
-            gameMasterView.showErrors(List.of("Reservation not found"));
-            return;
-        }
-
-        currSession = sessionModel.startSession(r);
-        monitorSession();
-    }
-
-    public void monitorSession() {
-        boolean over = false;
-        while(!over) {
-            gameMasterView.showActiveSession(currSession);
-            int choice = gameMasterView.readNumber("Choice");
-            if (choice == 2) {
-                sessionModel.submitAnswer(currSession, gameMasterView.readText("Team's answer"));
-            } else if (choice == 3) {
-                String hint = sessionModel.requestHint(currSession);
-                gameMasterView.showMessage(hint == null ? "No more hints for this puzzle." : "Hint: " + hint);
-            } else if (choice == 4) {
-                over = true;
-            }
-            if (currSession.allPuzzlesSolved() || currSession.isTimeUp()) {
-                gameMasterView.showMessage(currSession.allPuzzlesSolved() ? "The tream escaped!" : "Time is up!");
-                over = true;
-            }
-        }
-        endSession();
-    }
-
-    public void endSession() {
-        int c = gameMasterView.readNumber("Final status: 1) Completed  2) Abandoned  3) canceled");
-        String status = "Completed";
-        if (c == 2) status = "Abandoned";
-        if (c == 3) status = "Canceled";
-        sessionModel.endSession(currSession, status);
-        gameMasterView.showSessionSummary(currSession);
-    }
-}
+    

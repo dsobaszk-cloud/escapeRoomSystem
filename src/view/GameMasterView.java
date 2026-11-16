@@ -53,14 +53,14 @@ public class GameMasterView implements SessionObserver {
         header("Today's Reservations");
         System.out.printf(" %-6d %-7s %-16s %-9s %s%n", "ID", "Time", "Room", "Team", "Players");
         for (Reservation r: reservations) {
-            System.out.printf("%-6d %-7s %-16s %-9s %d/%d%n", r.getId(), r.getRoom().getTheme(), r.getTeam().getName(), r.getNumPpl(), r.getRoom().getMaxNumPpl());
+            System.out.printf("%-6d %-7s %-16s %-9s %d/%d%n", r.getId(), r.getRoom().getTheme(), r.getTeam().getName(), r.getNumOfPpl(), r.getRoom().getMaxNumPlayers());
         }
     }
 
     public void showErrors(List<String> errors) {
-        header("ERROR");
+        header("Error");
         for (String e : errors) {
-            System.out.println(" X", + e);
+            System.out.println("   X" + e);
         }
     }
 
@@ -68,10 +68,10 @@ public class GameMasterView implements SessionObserver {
         Reservation r = s.getReservation();
         header("Active Session");
         System.out.println("  Room:  " + r.getRoom().getTheme() + "  Team: " + r.getTeam().getName());
-        System.out.println("  Status: " + s.getStatus() + "   Time left: " + s.getMinRemain() + " min");
+        System.out.println("  Status: " + s.getStatus() + "   Time left: " + s.getMinutesRemaining() + " min");
         PuzzleProgress current = s.getCurrentProgress();
         if (current != null) {
-            System.out.println(". Puzzle: " + current.getPuzzle().getPuzzleSeq() + " of " + s.getPuzzleCount() + " - \"" + current.getPuzzle().getPuzzleQuestion() + "\"");
+            System.out.println(". Puzzle: " + current.getPuzzle().getPuzzleSequence() + " of " + s.getPuzzleCount() + " - \"" + current.getPuzzle().getPuzzleQuestion() + "\"");
         } else {
             System.out.println(" All puzzles solved!");
         }
@@ -95,10 +95,10 @@ public class GameMasterView implements SessionObserver {
     }
 
     public void showLeaderboard(List<GameSession> rankings) {
-        header(Leaderboard);
+        header("Leaderboard");
         int place = 1;
         for (GameSession s : rankings) {
-            System.out.println(" %d. %-9s %-16s %5d%n", place++, s.getReservation().getTeam().getName(), s.getReservation().getRoom().getTheme(), s.getTotalScore()); 
+            System.out.printf(" %d. %-9s %-16s %5d%n", place++, s.getReservation().getTeam().getName(), s.getReservation().getRoom().getTheme(), s.getTotalScore()); 
         }
         if (rankings.isEmpty()) {
             System.out.println("  No completed sessions yet.");

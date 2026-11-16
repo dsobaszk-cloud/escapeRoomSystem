@@ -58,8 +58,8 @@ public class ReservationModel {
         if (r.getDate().equals(LocalDate.now())) {
             errors.add("Not scheduled for today (booked for " + r.getDate() + ")");
         }
-        if (r.getNumPpl() > room.getMaxNumPpl()) {
-            errors.add("Over room capacity (" + r.getNumPpl() + " players, max " + room.getMaxNumPpl() + ")");
+        if (r.getNumOfPpl() > room.getMaxNumPlayers()) {
+            errors.add("Over room capacity (" + r.getNumOfPpl() + " players, max " + room.getMaxNumPlayers() + ")");
         }
         for (Customer c : r.getTeam().getMembers()) {
             if (!c.hasSignedWaiver()) {

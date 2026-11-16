@@ -25,6 +25,16 @@ public class GameMasterController {
         this.gameMasterView = gameMasterView;
     }
 
+    public void login(String email, String password) {
+        User user = accountModel.findUser(email, password);
+        if (user instanceof GameMaster) {
+            loggedInUser = user;
+            gameMasterView.showMessage("Welcome, " + user.getName());
+        } else {
+            gameMasterView.showErrors(List.of("Invalid login. Try again."));
+        }
+    }
+
     public void run() {
         while(loggedInUser == null) {
             gameMasterView.showLogin();
@@ -47,23 +57,17 @@ public class GameMasterController {
         }
     }
 
-    public void login(String email, String password) {
-        User user = accountModel.findUser(email, password);
-        if (user instanceof GameMaster) {
-            loggedInUser = user;
-            gameMasterView.showMessage("Welcome, " + user.getName());
-        } else {
-            gameMasterView.showErrors(List.of("Invalid login. Try again."));
-        }
-    }
-
     public void startSession(int reservationId) {
         Reservation r = reservationModel.findReservation(reservationId);
         if (r == null) {
             gameMasterView.showErrors(List.of("Reservation not found"));
             return;
         }
-
+        List<String> errors = reservationModel.validate(r);   // capacity, today, waivers, age
+        if (!errors.isEmpty()) {
+            gameMasterView.showErrors(errors);
+            return;
+        }
         currSession = sessionModel.startSession(r);
         monitorSession();
     }
@@ -82,7 +86,7 @@ public class GameMasterController {
                 over = true;
             }
             if (currSession.allPuzzlesSolved() || currSession.isTimeUp()) {
-                gameMasterView.showMessage(currSession.allPuzzlesSolved() ? "The tream escaped!" : "Time is up!");
+                gameMasterView.showMessage(currSession.allPuzzlesSolved() ? "The team escaped!" : "Time is up!");
                 over = true;
             }
         }
@@ -90,7 +94,7 @@ public class GameMasterController {
     }
 
     public void endSession() {
-        int c = gameMasterView.readNumber("Final status: 1) Completed  2) Abandoned  3) canceled");
+        int c = gameMasterView.readNumber("Final status: 1) Completed  2) Abandoned  3) Canceled");
         String status = "Completed";
         if (c == 2) status = "Abandoned";
         if (c == 3) status = "Canceled";
