@@ -9,6 +9,7 @@ public class Customer extends User {
 
 	public Customer(String email, String name, String password, int age) {
 		super(email, name, password);
+		this.age = age;
 	}
 
 	public void signWaiver() {

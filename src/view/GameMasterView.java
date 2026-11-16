@@ -51,16 +51,16 @@ public class GameMasterView implements SessionObserver {
 
     public void showReservations(List<Reservation> reservations) {
         header("Today's Reservations");
-        System.out.printf(" %-6d %-7s %-16s %-9s %s%n", "ID", "Time", "Room", "Team", "Players");
+        System.out.printf(" %-6s %-7s %-16s %-9s %s%n", "ID", "Time", "Room", "Team", "Players");
         for (Reservation r: reservations) {
-            System.out.printf("%-6d %-7s %-16s %-9s %d/%d%n", r.getId(), r.getRoom().getTheme(), r.getTeam().getName(), r.getNumOfPpl(), r.getRoom().getMaxNumPlayers());
+            System.out.printf("%-6d %-7s %-16s %-9s %d/%d%n", r.getId(), r.getTime(), r.getRoom().getTheme(), r.getTeam().getName(), r.getNumOfPpl(), r.getRoom().getMaxNumPlayers());
         }
     }
 
     public void showErrors(List<String> errors) {
         header("Error");
         for (String e : errors) {
-            System.out.println("   X" + e);
+            System.out.println("   X " + e);
         }
     }
 

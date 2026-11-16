@@ -55,7 +55,7 @@ public class ReservationModel {
         List<String> errors = new ArrayList<>();
         Room room = r.getRoom();
 
-        if (r.getDate().equals(LocalDate.now())) {
+        if (!r.getDate().equals(LocalDate.now())) {
             errors.add("Not scheduled for today (booked for " + r.getDate() + ")");
         }
         if (r.getNumOfPpl() > room.getMaxNumPlayers()) {
