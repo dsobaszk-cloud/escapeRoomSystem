@@ -3,19 +3,29 @@ package model;
 import java.time.LocalDateTime;
 
 public class PuzzleProgress {
+    private Puzzle puzzle;
+    private boolean solved;
+    private LocalDateTime solveTime;
+    private int attempts;
+    private int hintsUsed;
 
-	private boolean solved;
+    public PuzzleProgress(Puzzle puzzle) {
+        this.puzzle = puzzle;
+    }
 
-	private int attempts;
+    public void recordAttempt(boolean correct) {
+        attempts++;
+        if (correct) {
+            solved = true;
+            solveTime = LocalDateTime.now();
+        }
+    }
 
-	private int hintsUsed;
+    public void recordHint() { hintsUsed++; }
 
-	private LocalDateTime solveTime;
-
-	private Puzzle puzzle;
-
-	private Puzzle puzzle;
-
-	private GameSession gameSession;
-
+    public Puzzle getPuzzle() { return puzzle; }
+    public boolean isSolved() { return solved; }
+    public LocalDateTime getSolveTime() { return solveTime; }
+    public int getAttempts() { return attempts; }
+    public int getHintsUsed() { return hintsUsed; }
 }

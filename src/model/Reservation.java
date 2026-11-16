@@ -6,37 +6,61 @@ import java.time.LocalTime;
 public class Reservation {
 
 	private int id;
-
-	private int numOfPeople;
-
-	private String status;
-
-	private Team team;
-
-	private LocalDate date;
-
 	private LocalTime time;
-
+	private LocalDate date;
+	private int numOfPpl;
+	private String status;
+	private Team team;
+	private Room room;
 	private GameSession gameSession;
 
-	private Room room;
+	public Reservation (int id, LocalDate date, LocalTime time, Team team, Room room) {
+		this.id = id;
+		this.date = date;
+		this.time = time;
+		this.team = team;
+		this.room = room;
+		this.numOfPpl = team.getMembers().size();
+		this.status = "Booked";
+	}
 
-	private Team team;
+	public int getId() {
+		return id;
+	}
 
-	private Room room;
+	public LocalDate getDate() {
+		return date;
+	}
 
-	private GameSession gameSession;
+	public LocalTime getTime() {
+		return time;
+	}
 
-	private CustomerModel customerModel;
+	public int getNumOfPpl() {
+		return numOfPpl;
+	}
 
-	private Team team;
+	public String getStatus() {
+		return status;
+	}
 
 	public Team getTeam() {
-		return null;
+		return team;
 	}
 
 	public Room getRoom() {
-		return null;
+		return room;
 	}
 
+	public GameSession getGameSession() {
+		return gameSession;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public void setGameSession(GameSession gameSession) {
+		this.gameSession = gameSession;
+	}
 }

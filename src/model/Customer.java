@@ -5,15 +5,22 @@ import java.time.LocalDate;
 public class Customer extends User {
 
 	private int age;
-
 	private LocalDate waiverSignedDate;
 
-	private Team team;
+	public Customer(String email, String name, String password) {
+		super(email, name, password);
+	}
 
-	private Team team;
+	public void signWaiver() {
+		waiverSignedDate = LocalDate.now();
+	}
 
 	public boolean hasSignedWaiver() {
-		return false;
+		return waiverSignedDate != null;
+	}
+
+	public int getAge() {
+		return age;
 	}
 
 }

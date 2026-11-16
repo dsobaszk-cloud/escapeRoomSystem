@@ -1,23 +1,16 @@
 package model;
 
+import java.util.List;
+
 public class Team {
+    private String name;
+    private List<Customer> members;
 
-	private String name;
+    public Team(String name, List<Customer> members) {
+        this.name = name;
+        this.members = members;
+    }
 
-	private Reservation[] makes;
-
-	private Customer[] customer;
-
-	private Reservation[] reservation;
-
-	private Customer customer;
-
-	private Customer[] customer;
-
-	private Team team;
-
-	private Team team;
-
-	private Reservation[] reservation;
-
+    public String getName() { return name; }
+    public List<Customer> getMembers() { return members; }
 }

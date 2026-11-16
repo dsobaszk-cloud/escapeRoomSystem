@@ -3,27 +3,46 @@ package model;
 import java.util.List;
 
 public class Puzzle {
+    private String puzzleQuestion;
+    private List<String> correctAnswers;
+    private List<String> hints;        
+    private int difficulty;
+    private int puzzleSequence;
 
-	private String puzzleQuestion;
+    public Puzzle(String puzzleQuestion, List<String> correctAnswers, List<String> hints,
+                  int difficulty, int puzzleSequence) {
+        this.puzzleQuestion = puzzleQuestion;
+        this.correctAnswers = correctAnswers;
+        this.hints = hints;
+        this.difficulty = difficulty;
+        this.puzzleSequence = puzzleSequence;
+    }
 
-	private List<String> correctAnswers;
+    
+    public boolean checkAnswer(String answer) {
+        for (String correct : correctAnswers) {
+            if (correct.trim().equalsIgnoreCase(answer.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-	private List<String> hints;
+    
+    public String getHint(int level) {
+        if (level < 1 || level > hints.size()) {
+            return null;
+        }
+        return hints.get(level - 1);
+    }
 
-	private int difficulty;
-
-	private int puzzleSequence;
-
-	private Room room;
-
-	private PuzzleProgress[] puzzleProgress;
-
-	public boolean checkAnswer(String answer) {
-		return false;
+    public String getPuzzleQuestion() { 
+	return puzzleQuestion; 
 	}
-
-	public String getHint(int level) {
-		return null;
+    public int getPuzzleSequence() { 
+	return puzzleSequence; 
 	}
-
+    public int getDifficulty() { 
+	return difficulty; 
+	}
 }

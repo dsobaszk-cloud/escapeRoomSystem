@@ -1,15 +1,20 @@
 package model;
 
 public class User {
+    private String email;
+    private String name;
+    private String password;
 
-	private String email;
+    public User(String email, String name, String password) {
+        this.email = email;
+        this.name = name;
+        this.password = password;
+    }
 
-	private String name;
+    public boolean checkPassword(String attempt) {
+        return password.equals(attempt);
+    }
 
-	private String password;
-
-	private AdminModel adminModel;
-
-	private AdminModel adminModel;
-
+    public String getEmail() { return email; }
+    public String getName() { return name; }
 }

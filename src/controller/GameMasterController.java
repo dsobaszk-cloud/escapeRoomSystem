@@ -1,34 +1,90 @@
 package controller;
 
-import model.GameMasterModel;
+import java.util.List;
+import model.AccountModel;
+import model.GameMaster;
+import model.GameSession;
+import model.ReservationModel;
+import model.Reservation;
+import model.SessionModel;
+import model.User;
 import view.GameMasterView;
 
 public class GameMasterController {
+    private AccountModel accountModel
+    private ReservationModel reservationModel;
+    private SessionModel sessionModel;
+    private GameMasterView gameMasterView;
+    private User loggedInUser;
+    private GameSession currSession;
 
-	private CustomerController customerController;
+    public GameMasterView(GameMasterView gameMasterView) {
+        this.accountModel = AccountModel.getInstance();
+        this.reservationModel = ReservationModel.getInstance();
+        this.sessionModel = SessionModel.getInstance();
+        this.gameMasterView = gameMasterView;
+    }
 
-	private AdminController adminController;
+    public void run() {
+        while(loggedInUser == null) {
+            gameMasterView.showLogin();
+            login(gameMasterView.readText("Email"), gameMasterView.readText("Password"));
+        }
 
-	private GameMasterView gameMasterView;
+        boolean running = true;
+        while(running) {
+            gameMasterView.showMenu();
+            int choice = gameMasterView.readNumber("Choice");
+            if (choice == 1) {
+                gameMasterView.showReservations(reservationModel.getTodaysReservations());
+                startSession(gameMasterView.readNumber("Enter reservation ID"));
+            } else if(choice == 2) {
+                gameMasterView.showLeaderboard(sessionModel.getLeaderboard().getRankings());
+            } else if (choice == 3) {
+                running = false;
+                gameMasterView.showMessage("Goodbye.");
+            }
+        }
+    }
 
-	private GameMasterController gameMasterController;
+    public void startSession(int reservationId) {
+        Reservation r = reservationModel.findReservation(reservationId);
+        if (r == null) {
+            gameMasterView.showErrors(List.of("Reservation not found"));
+            return;
+        }
 
-	private GameMasterModel gameMasterModel;
+        currSession = sessionModel.startSession(r);
+        monitorSession();
+    }
 
-	public void login(String email, String password) {
+    public void monitorSession() {
+        boolean over = false;
+        while(!over) {
+            gameMasterView.showActiveSession(currSession);
+            int choice = gameMasterView.readNumber("Choice");
+            if (choice == 2) {
+                sessionModel.submitAnswer(currSession, gameMasterView.readText("Team's answer"));
+            } else if (choice == 3) {
+                String hint = sessionModel.requestHint(currSession);
+                gameMasterView.showMessage(hint == null ? "No more hints for this puzzle." : "Hint: " + hint);
+            } else if (choice == 4) {
+                over = true;
+            }
+            if (currSession.allPuzzlesSolved() || currSession.isTimeUp()) {
+                gameMasterView.showMessage(currSession.allPuzzlesSolved() ? "The tream escaped!" : "Time is up!");
+                over = true;
+            }
+        }
+        endSession();
+    }
 
-	}
-
-	public void startSession(int reservationId) {
-
-	}
-
-	public void monitorSession() {
-
-	}
-
-	public void endSession() {
-
-	}
-
+    public void endSession() {
+        int c = gameMasterView.readNumber("Final status: 1) Completed  2) Abandoned  3) canceled");
+        String status = "Completed";
+        if (c == 2) status = "Abandoned";
+        if (c == 3) status = "Canceled";
+        sessionModel.endSession(currSession, status);
+        gameMasterView.showSessionSummary(currSession);
+    }
 }

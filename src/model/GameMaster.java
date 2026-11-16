@@ -2,8 +2,8 @@ package model;
 
 public class GameMaster extends User {
 
-	private GameSession[] runs;
-
-	private GameSession[] gameSession;
+	public GameMaster(String email, String name, String password) {
+		super(email, name, password);
+	}
 
 }
