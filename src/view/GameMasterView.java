@@ -14,7 +14,7 @@ public class GameMasterView implements SessionObserver {
     private Scanner scanner;
     private static final String LINE = "==============================================";
     
-    public GameMasterView(Scanner scnr) {
+    public GameMasterView(Scanner scanner) {
         this.scanner = scanner;
     }
 
