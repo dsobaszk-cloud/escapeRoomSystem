@@ -6,7 +6,7 @@ import java.util.List;
 
 public class ReservationModel {
     
-    private  static Reservation instance;
+    private  static ReservationModel instance;
 
     private  ReservationModel() {}
 

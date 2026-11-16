@@ -10,7 +10,7 @@ public class AdminController {
 	private AccountModel accountModel;
 	private ReservationModel reservationModel;
 	private SessionModel sessionModel;
-	private AdminView;
+	private AdminView adminView;
 
 	public AdminController(AdminView adminView) {
 		this.accountModel = AccountModel.getInstance();
@@ -21,5 +21,5 @@ public class AdminController {
 
 	public void manageRooms() {}
 	public void manageScedule() {}
-	public manageAccounts() {}
+	public void manageAccounts() {}
 }

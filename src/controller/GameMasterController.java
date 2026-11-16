@@ -11,14 +11,14 @@ import model.User;
 import view.GameMasterView;
 
 public class GameMasterController {
-    private AccountModel accountModel
+    private AccountModel accountModel;
     private ReservationModel reservationModel;
     private SessionModel sessionModel;
     private GameMasterView gameMasterView;
     private User loggedInUser;
     private GameSession currSession;
 
-    public GameMasterView(GameMasterView gameMasterView) {
+    public GameMasterController(GameMasterView gameMasterView) {
         this.accountModel = AccountModel.getInstance();
         this.reservationModel = ReservationModel.getInstance();
         this.sessionModel = SessionModel.getInstance();
@@ -44,6 +44,16 @@ public class GameMasterController {
                 running = false;
                 gameMasterView.showMessage("Goodbye.");
             }
+        }
+    }
+
+    public void login(String email, String password) {
+        User user = accountModel.findUser(email, password);
+        if (user instanceof GameMaster) {
+            loggedInUser = user;
+            gameMasterView.showMessage("Welcome, " + user.getName());
+        } else {
+            gameMasterView.showErrors(List.of("Invalid login. Try again."));
         }
     }
 
