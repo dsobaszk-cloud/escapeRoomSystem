@@ -38,7 +38,7 @@ public class Main {
     }
 
     private static void loadSampleData(AccountModel accounts, ReservationModel reservations) {
-        accounts.addUser(new GameMaster("gm@escaperoom.com", "Alex", "1234"));
+        accounts.addUser(new GameMaster("gm@escaperoom.com", "Nic", "1234"));
         accounts.addUser(new Administrator("admin@escaperoom.com", "Jordan", "admin"));
 
         // Puzzles
@@ -57,33 +57,33 @@ public class Main {
 
         // Rooms - each gets its own scoring rules (points lost per hint)
         Room tomb = new Room("Pharaoh's Tomb", 2, 6, 60, 12, tombPuzzles, new ScoringRules(50));
-        Room lab = new Room("Lab 13", 3, 6, 60, 14, tombPuzzles, new ScoringRules(50));
+        Room lab = new Room("dexters laboratory", 3, 6, 60, 14, tombPuzzles, new ScoringRules(50));
         Room manor = new Room("Haunted Manor", 4, 5, 75, 16, manorPuzzles, new ScoringRules(150));
         reservations.addRoom(tomb);
         reservations.addRoom(lab);
         reservations.addRoom(manor);
 
         // Customers
-        Customer ana = new Customer("ana@mail.com", "Ana Cruz", "pw", 20);
-        Customer ben = new Customer("ben@mail.com", "Ben Park", "pw", 22);
-        Customer cal = new Customer("cal@mail.com", "Cal Diaz", "pw", 19);
-        Customer dee = new Customer("dee@mail.com", "Dee Ito", "pw", 21);
-        Customer sam = new Customer("sam@mail.com", "Sam Lee", "pw", 18);
-        Customer kim = new Customer("kim@mail.com", "Kim Ray", "pw", 15);
-        for (Customer c : List.of(ana, ben, cal, dee, kim)) {
+        Customer dom = new Customer("dom@mail.com", "Dominic Sobaszkiewicz", "pw", 20);
+        Customer ben = new Customer("ben@mail.com", "Ben Bean", "pw", 22);
+        Customer zeke = new Customer("zeke@mail.com", "Zeke Loyer", "pw", 19);
+        Customer mikel = new Customer("mikel@mail.com", "Mikel White", "pw", 21);
+        Customer itachi = new Customer("itachi@mail.com", "Itachi Uchiha", "pw", 18);
+        Customer d_zeke = new Customer("dzl@mail.com", "Different Zeke Loyer", "pw", 12);
+        for (Customer c : List.of(dom, ben, zeke, mikel, itachi)) {
             c.signWaiver();
             accounts.addUser(c);
         }
-        accounts.addUser(sam);                    
+        accounts.addUser(dom);                    
 
-        Team raptors = new Team("Raptors", List.of(ana, ben, cal, dee));
-        Team owls = new Team("Owls", List.of(ana, ben, cal, dee, sam, kim, new Customer("x@mail.com", "Lou Kim", "pw", 30)));   // Sam hasnt signed a waiver
-        Team sharks = new Team("Sharks", List.of(cal, kim));
+        Team five = new Team("Team 5", List.of(dom, ben, zeke, mikel));
+        Team divinity = new Team("Divinity", List.of(dom, ben, zeke, mikel, itachi, d_zeke, new Customer("devil@mail.com", "Lucifer Morningstar", "pw", 9999)));   // 
+        Team anime = new Team("Anime", List.of(itachi, d_zeke));
 
         LocalDate today = LocalDate.now();
-        reservations.addReservation(new Reservation(1001, today, LocalTime.of(16, 0), raptors, tomb));                  // Valid, passes all checks   
-        reservations.addReservation(new Reservation(1002, today, LocalTime.of(17, 30), owls, lab));                     // Invalid, over capacity and missing waivers   
-        reservations.addReservation(new Reservation(1003, today, LocalTime.of(19, 0), sharks, manor));                  // Invalid, below the age limit  
-        reservations.addReservation(new Reservation(1004, today.plusDays(1), LocalTime.of(15, 0), raptors, manor));     // Invalid, not scheduled for today
+        reservations.addReservation(new Reservation(1001, today, LocalTime.of(16, 0), five, tomb));                  // Valid, passes all checks   
+        reservations.addReservation(new Reservation(1002, today, LocalTime.of(17, 30), divinity, lab));                     // Invalid, over capacity and missing waivers   
+        reservations.addReservation(new Reservation(1003, today, LocalTime.of(19, 0), anime, manor));                  // Invalid, below the age limit  
+        reservations.addReservation(new Reservation(1004, today.plusDays(1), LocalTime.of(15, 0), five, manor));     // Invalid, not scheduled for today
     }
 }
