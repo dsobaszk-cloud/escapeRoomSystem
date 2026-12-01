@@ -21,9 +21,9 @@ public class AccountModel {
         users.add(user);
     }
 
-    public User findUser(String email, String Password) {
+    public User findUser(String email, String password) {
         for (User u : users) {
-            if (u.getEmail().equals(email) && u.checkPassword(Password)) {
+            if (u.getEmail().equals(email) && u.checkPassword(password)) {
                 return u;
             }
         }

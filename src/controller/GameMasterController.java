@@ -77,12 +77,12 @@ public class GameMasterController {
         while(!over) {
             gameMasterView.showActiveSession(currSession);
             int choice = gameMasterView.readNumber("Choice");
-            if (choice == 2) {
+            if (choice == 1) {
                 sessionModel.submitAnswer(currSession, gameMasterView.readText("Team's answer"));
-            } else if (choice == 3) {
+            } else if (choice == 2) {
                 String hint = sessionModel.requestHint(currSession);
                 gameMasterView.showMessage(hint == null ? "No more hints for this puzzle." : "Hint: " + hint);
-            } else if (choice == 4) {
+            } else if (choice == 3) {
                 over = true;
             }
             if (currSession.allPuzzlesSolved() || currSession.isTimeUp()) {

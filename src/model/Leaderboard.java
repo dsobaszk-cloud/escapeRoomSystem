@@ -13,7 +13,7 @@ public class Leaderboard {
 	}
 
 	public List<GameSession> getRankings() {
-		List<GameSession> ranked = new ArrayList<>();
+		List<GameSession> ranked = new ArrayList<>(results);
 		ranked.sort(Comparator.comparingInt(GameSession::getTotalScore).reversed());
 		return ranked;
 	}

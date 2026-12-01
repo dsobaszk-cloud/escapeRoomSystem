@@ -13,6 +13,7 @@ import view.GameMasterView;
 public class Main {
     public static void main(String[] args) {
         
+        // Singleton: the shared instance of each model
         AccountModel accountModel = AccountModel.getInstance();
         ReservationModel reservationModel = ReservationModel.getInstance();
         SessionModel sessionModel = SessionModel.getInstance();
@@ -24,19 +25,16 @@ public class Main {
         CustomerView customerView = new CustomerView();
         AdminView adminView = new AdminView();
 
-        
+        // Observer: the game masters screen checks for session updates
         sessionModel.addObserver(gameMasterView);
 
         
-        GameMasterController gmController =
-                new GameMasterController(gameMasterView);
-        CustomerController customerController =
-                new CustomerController(customerView);
-        AdminController adminController =
-                new AdminController(adminView);
+        GameMasterController gmController = new GameMasterController(gameMasterView);
+        CustomerController customerController = new CustomerController(customerView);
+        AdminController adminController = new AdminController(adminView);
 
-        
-        gmController.run();
+        // Main workflow: Game master starts and monitors a session
+        gmController.run(); 
     }
 
     private static void loadSampleData(AccountModel accounts, ReservationModel reservations) {
@@ -79,13 +77,13 @@ public class Main {
         accounts.addUser(sam);                    
 
         Team raptors = new Team("Raptors", List.of(ana, ben, cal, dee));
-        Team owls = new Team("Owls", List.of(ana, ben, cal, dee, sam, kim, new Customer("x@mail.com", "Lou Kim", "pw", 30)));
+        Team owls = new Team("Owls", List.of(ana, ben, cal, dee, sam, kim, new Customer("x@mail.com", "Lou Kim", "pw", 30)));   // Sam hasnt signed a waiver
         Team sharks = new Team("Sharks", List.of(cal, kim));
 
         LocalDate today = LocalDate.now();
-        reservations.addReservation(new Reservation(1001, today, LocalTime.of(16, 0), raptors, tomb));      
-        reservations.addReservation(new Reservation(1002, today, LocalTime.of(17, 30), owls, lab));         
-        reservations.addReservation(new Reservation(1003, today, LocalTime.of(19, 0), sharks, manor));      
-        reservations.addReservation(new Reservation(1004, today.plusDays(1), LocalTime.of(15, 0), raptors, manor)); 
+        reservations.addReservation(new Reservation(1001, today, LocalTime.of(16, 0), raptors, tomb));                  // Valid, passes all checks   
+        reservations.addReservation(new Reservation(1002, today, LocalTime.of(17, 30), owls, lab));                     // Invalid, over capacity and missing waivers   
+        reservations.addReservation(new Reservation(1003, today, LocalTime.of(19, 0), sharks, manor));                  // Invalid, below the age limit  
+        reservations.addReservation(new Reservation(1004, today.plusDays(1), LocalTime.of(15, 0), raptors, manor));     // Invalid, not scheduled for today
     }
 }

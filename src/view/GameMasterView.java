@@ -51,9 +51,9 @@ public class GameMasterView implements SessionObserver {
 
     public void showReservations(List<Reservation> reservations) {
         header("Today's Reservations");
-        System.out.printf(" %-6s %-7s %-16s %-9s %s%n", "ID", "Time", "Room", "Team", "Players");
+        System.out.printf("  %-6s %-7s %-16s %-9s %s%n", "ID", "Time", "Room", "Team", "Players");
         for (Reservation r: reservations) {
-            System.out.printf("%-6d %-7s %-16s %-9s %d/%d%n", r.getId(), r.getTime(), r.getRoom().getTheme(), r.getTeam().getName(), r.getNumOfPpl(), r.getRoom().getMaxNumPlayers());
+            System.out.printf("  %-6d %-7s %-16s %-9s %d/%d%n", r.getId(), r.getTime(), r.getRoom().getTheme(), r.getTeam().getName(), r.getNumOfPpl(), r.getRoom().getMaxNumPlayers());
         }
     }
 
@@ -71,17 +71,16 @@ public class GameMasterView implements SessionObserver {
         System.out.println("  Status: " + s.getStatus() + "   Time left: " + s.getMinutesRemaining() + " min");
         PuzzleProgress current = s.getCurrentProgress();
         if (current != null) {
-            System.out.println(". Puzzle: " + current.getPuzzle().getPuzzleSequence() + " of " + s.getPuzzleCount() + " - \"" + current.getPuzzle().getPuzzleQuestion() + "\"");
+            System.out.println("  Puzzle: " + current.getPuzzle().getPuzzleSequence() + " of " + s.getPuzzleCount() + " - \"" + current.getPuzzle().getPuzzleQuestion() + "\"");
         } else {
-            System.out.println(" All puzzles solved!");
+            System.out.println("  All puzzles solved!");
         }
 
         System.out.println("  Attempts: " + s.getTotalAttempts() + "   Hints used: " + s.getTotalHintsUsed());
         System.out.println();
-        System.out.println("  1) Refresh");
-        System.out.println("  2) Team submits an answer(demo)");
-        System.out.println("  3) Team requests a hint (demo)");
-        System.out.println("  4) End Session");
+        System.out.println("  1) Team submits an answer");
+        System.out.println("  2) Team requests a hint");
+        System.out.println("  3) End Session");
     }
 
     public void showSessionSummary(GameSession s) {
@@ -98,7 +97,7 @@ public class GameMasterView implements SessionObserver {
         header("Leaderboard");
         int place = 1;
         for (GameSession s : rankings) {
-            System.out.printf(" %d. %-9s %-16s %5d%n", place++, s.getReservation().getTeam().getName(), s.getReservation().getRoom().getTheme(), s.getTotalScore()); 
+            System.out.printf("  %d. %-9s %-16s %5d%n", place++, s.getReservation().getTeam().getName(), s.getReservation().getRoom().getTheme(), s.getTotalScore()); 
         }
         if (rankings.isEmpty()) {
             System.out.println("  No completed sessions yet.");

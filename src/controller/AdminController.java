@@ -20,6 +20,6 @@ public class AdminController {
 	}
 
 	public void manageRooms() {}
-	public void manageScedule() {}
+	public void manageSchedule() {}
 	public void manageAccounts() {}
 }
