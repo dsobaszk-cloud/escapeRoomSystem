@@ -54,6 +54,9 @@ public class GameMasterController {
                 running = false;
                 gameMasterView.showMessage("Goodbye.");
             }
+            else {
+                gameMasterView.showErrors(List.of("Invalid choice. Pleaser enter 1, 2, or 3."));
+            }
         }
     }
 
