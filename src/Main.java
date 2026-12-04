@@ -43,16 +43,16 @@ public class Main {
 
         // Puzzles
         List<Puzzle> tombPuzzles = List.of(
-                new Puzzle("What has keys but can't open locks?", List.of("piano", "a piano"),
+                new Puzzle("What has keys but can't open locks?", List.of("piano", "a piano", "Piano", "A Piano"),
                         List.of("It makes music.", "It has 88 of them."), 1, 1),
                 new Puzzle("Enter the 4-digit code on the scarab.", List.of("1922"),
                         List.of("Look at the year on the map.", "The tomb was found in the 1920s."), 2, 2),
-                new Puzzle("Which god guards the final door?", List.of("anubis"),
+                new Puzzle("Which god guards the final door?", List.of("anubis", "Anubis"),
                         List.of("He has the head of a jackal."), 3, 3));
         List<Puzzle> manorPuzzles = List.of(
-                new Puzzle("How many candles are lit?", List.of("7", "seven"),
+                new Puzzle("How many candles are lit?", List.of("7", "seven", "Seven"),
                         List.of("Count the ones on the piano too."), 2, 1),
-                new Puzzle("Who wrote the diary?", List.of("eleanor", "eleanor gray"),
+                new Puzzle("Who wrote the diary?", List.of("eleanor", "eleanor gray", "Eleanor", "Eleanor Gray"),
                         List.of("Check the first page.", "Her portrait is in the hall."), 3, 2));
 
         // Rooms - each gets its own scoring rules (points lost per hint)
